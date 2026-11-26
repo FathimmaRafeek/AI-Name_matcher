@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanctions Name Screening</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#667085; --line:#e4e7ec;
+          --exact:#12795b; --strong:#2e7d32; --possible:#b26a00; --weak:#9aa0a6; --accent:#3b5bdb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:860px; margin:40px auto; padding:0 16px; }
+  h1 { font-size:22px; margin:0 0 4px; } p.sub { color:var(--muted); margin:0 0 20px; }
+  form { display:flex; gap:8px; flex-wrap:wrap; background:var(--card); padding:14px; border:1px solid var(--line); border-radius:10px; }
+  input[type=text] { flex:1 1 260px; padding:10px 12px; font-size:16px; border:1px solid var(--line); border-radius:8px; }
+  label { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:13px; }
+  input[type=number] { width:70px; padding:8px; border:1px solid var(--line); border-radius:8px; }
+  button { padding:10px 18px; background:var(--accent); color:#fff; border:0; border-radius:8px; font-weight:600; cursor:pointer; }
+  .meta { color:var(--muted); font-size:13px; margin:14px 2px 8px; }
+  .row { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:8px; }
+  .top { display:flex; justify-content:space-between; gap:12px; align-items:baseline; }
+  .name { font-weight:600; } .id { color:var(--muted); font-size:12px; margin-left:6px; }
+  .pct { font-variant-numeric:tabular-nums; font-weight:700; font-size:18px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; margin:8px 0 6px; overflow:hidden; }
+  .bar > span { display:block; height:100%; border-radius:3px; }
+  .tag { font-size:11px; font-weight:700; text-transform:uppercase; padding:2px 7px; border-radius:20px; color:#fff; margin-left:8px; }
+  .High{background:#c62828} .Medium{background:var(--possible)} .Low{background:var(--weak)}
+  .verdict { font-size:14px; margin-top:2px; } .action { font-size:13px; color:var(--muted); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .chip { font-size:12px; background:#f1f3f5; border:1px solid var(--line); border-radius:6px; padding:2px 7px; }
+  .ok { color:var(--exact); font-weight:600; } .scores { text-align:right; }
+  .sub2 { font-size:12px; color:var(--muted); font-weight:400; }
+  input[type=text].dob { flex:0 1 150px; }
+  .comps { color:var(--muted); font-size:12px; display:flex; gap:12px; flex-wrap:wrap; }
+  .reason { font-size:12px; margin-top:4px; color:#444; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Sanctions Name Screening</h1>
+  <p class="sub">Screens a name and date of birth against the reference database and ranks matches by percentage. A matching DOB can confirm a match but never creates one.</p>
+  <form id="f">
+    <input type="text" id="name" value="Akbar Ali Mohammed" placeholder="Enter a name…" required>
+    <input type="text" id="dob" class="dob" value="16-12-1990" placeholder="DOB DD-MM-YYYY">
+    <label>Min % <input type="number" id="min" value="40" min="0" max="100"></label>
+    <label>Top <input type="number" id="k" value="20" min="1" max="200"></label>
+    <button>Match</button>
+  </form>
+  <div class="meta" id="meta"></div>
+  <div id="out"></div>
+</main>
+<script>
+const f = document.getElementById('f'), out = document.getElementById('out'), meta = document.getElementById('meta');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const $ = id => document.getElementById(id);
+  const body = { name: $('name').value, dob: $('dob').value.trim() || null, min_score: +$('min').value, top_k: +$('k').value };
+  const r = await fetch('/match', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!r.ok) { meta.textContent = d.detail || 'Error'; out.innerHTML = ''; return; }
+  meta.textContent = `${d.matches.length} matches · ${d.candidates_scored} candidates scored of ${d.total_records} records · ${d.took_ms} ms · normalized: "${d.normalized_query}" · DOB: ${d.query_dob || 'not entered'}`;
+  out.innerHTML = d.matches.map(m => `
+    <div class="row">
+      <div class="top">
+        <div>
+          <span class="name">${esc(m.name)}</span><span class="id">#${esc(m.id)} · DOB ${esc(m.dob || '—')}</span>
+          <span class="tag ${m.risk_level}">${m.risk_level} risk</span>
+          <div class="verdict">${esc(m.match_type)} ${m.identity_confirmed ? '<span class="ok">· identity confirmed</span>' : ''}</div>
+          <div class="action">${esc(m.recommended_action)}</div>
+        </div>
+        <div class="scores"><div class="pct">${m.score.toFixed(1)}%</div><div class="sub2">name ${m.name_score.toFixed(1)}% · ${esc(m.name_strength)}</div></div>
+      </div>
+      <div class="bar"><span class="${m.risk_level}" style="width:${m.score}%"></span></div>
+      <div class="chips">${m.matched_components.map(c => `<span class="chip">✓ ${esc(c)}</span>`).join('')}${m.reasons.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div>
+      <div class="comps" style="margin-top:6px">${Object.entries(m.components).map(([k,v]) => `<span>${k.replace('_',' ')}: ${v}</span>`).join('')}
+        ${m.llm_probability != null ? `<span>LLM: ${m.llm_probability}</span>` : ''}</div>
+      ${m.llm_reason ? `<div class="reason">${esc(m.llm_reason)}</div>` : ''}
+    </div>`).join('') || '<div class="row">No matches above the threshold.</div>';
+});
+f.requestSubmit();
+</script>
+</body>
+</html>

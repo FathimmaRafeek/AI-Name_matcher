@@ -1,0 +1,15 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+rapidfuzz>=3.6
+jellyfish>=1.0
+unidecode>=1.3
+sqlalchemy>=2.0
+numpy>=1.26
+httpx>=0.27
+pytest>=8.0
+# Optional: semantic / cross-script matching (set ENABLE_EMBEDDINGS=1)
+# sentence-transformers>=2.7
+# DB drivers as needed:
+# psycopg2-binary   # PostgreSQL
+# pymysql           # MySQL
+# pyodbc            # SQL Server

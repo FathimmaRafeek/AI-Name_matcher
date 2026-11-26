@@ -1,0 +1,103 @@
+ID,Full Name,First Name,Middle Name,Last Name,DOB,Gender,Nationality,Test Note
+SAN-001,Ali Mohammed,Ali,,Mohammed,16-12-1990,M,Yemen,Primary reference record (scenarios 1-15)
+SAN-002,Ali Hassan Mohammed,Ali,Hassan,Mohammed,03-04-1985,M,Iraq,Similar to SAN-001: extra middle name
+SAN-003,Mohammed Ali Khan,Mohammed,Ali,Khan,21-07-1979,M,Pakistan,"Shares Ali + Mohammed, different surname"
+SAN-004,Ali Mohamed Saleh,Ali,Mohamed,Saleh,16-12-1990,M,Sudan,"Same DOB as SAN-001, different surname"
+SAN-005,Ahmed Mohammed,Ahmed,,Mohammed,09-02-1988,M,Egypt,Differs from SAN-001 by first name
+SAN-006,Ahmed Mohammed Al-Rashid,Ahmed,Mohammed,Al-Rashid,30-11-1975,M,Saudi Arabia,Hyphenated surname
+SAN-007,Hussain Abdullah,Hussain,,Abdullah,12-05-1982,M,Kuwait,
+SAN-008,Hussein Abdulla,Hussein,,Abdulla,28-08-1984,M,Jordan,"Spelling variant of SAN-007, different DOB"
+SAN-009,Omar Farouk Haddad,Omar,Farouk,Haddad,17-01-1970,M,Lebanon,
+SAN-010,Yusuf Ibrahim,Yusuf,,Ibrahim,05-06-1992,M,Somalia,
+SAN-011,Fatima Zahra,Fatima,,Zahra,14-03-1995,F,Morocco,
+SAN-012,Aisha Begum Rahman,Aisha,Begum,Rahman,22-10-1987,F,Bangladesh,
+SAN-013,Khalid bin Saeed,Khalid,bin,Saeed,01-09-1968,M,UAE,Particle 'bin'
+SAN-014,Abdul Karim Nasser,Abdul,Karim,Nasser,19-04-1973,M,Syria,
+SAN-015,Layla Mansour,Layla,,Mansour,07-07-1991,F,Tunisia,
+SAN-016,Tariq Aziz-Rahimi,Tariq,,Aziz-Rahimi,25-12-1980,M,Afghanistan,
+SAN-017,Mustafa Kemal Ozturk,Mustafa,,Kemal Ozturk,11-11-1977,M,Turkey,Two-part surname
+SAN-018,Reza Tehrani,Reza,,Tehrani,03-03-1983,M,Iran,
+SAN-019,Mahmoud Rezaei,Mahmoud,,Rezaei,18-06-1969,M,Iran,
+SAN-020,Samira Jaber,Samira,,Jaber,29-09-1993,F,Palestine,
+SAN-021,Rajesh Kumar Sharma,Rajesh,Kumar,Sharma,15-08-1981,M,India,
+SAN-022,Priya Nair,Priya,,Nair,02-02-1994,F,India,
+SAN-023,Suresh Pillai,Suresh,,Pillai,10-10-1976,M,India,
+SAN-024,Anil Verma,Anil,,Verma,23-05-1972,M,India,
+SAN-025,Deepak Rao,Deepak,,Rao,08-12-1989,M,India,
+SAN-026,Imran Qureshi,Imran,,Qureshi,27-03-1986,M,Pakistan,
+SAN-027,Sana Malik,Sana,,Malik,16-07-1997,F,Pakistan,
+SAN-028,Farhan Siddiqui,Farhan,,Siddiqui,04-01-1984,M,Pakistan,
+SAN-029,Nasreen Akhtar,Nasreen,,Akhtar,13-11-1979,F,Bangladesh,
+SAN-030,Kamal Hossain,Kamal,,Hossain,21-02-1971,M,Bangladesh,
+SAN-031,Ruwan Perera,Ruwan,,Perera,06-06-1988,M,Sri Lanka,
+SAN-032,Bikram Thapa,Bikram,,Thapa,19-08-1990,M,Nepal,
+SAN-033,Chen Wei,Chen,,Wei,12-12-1985,M,China,
+SAN-034,Wei Chen,Wei,,Chen,30-04-1979,M,China,"Reversed order of SAN-033, different person"
+SAN-035,Li Na,Li,,Na,09-09-1991,F,China,
+SAN-036,Zhang Hao,Zhang,,Hao,14-02-1983,M,China,
+SAN-037,Liu Yang,Liu,,Yang,26-06-1976,F,China,
+SAN-038,Kim Min Jun,Kim,Min,Jun,03-10-1987,M,South Korea,
+SAN-039,Park Seo-yeon,Park,,Seo-yeon,17-05-1995,F,South Korea,
+SAN-040,Hiroshi Tanaka,Hiroshi,,Tanaka,08-08-1968,M,Japan,
+SAN-041,Yuki Nakamura,Yuki,,Nakamura,21-01-1992,F,Japan,
+SAN-042,Nguyen Van Minh,Nguyen,Van,Minh,11-03-1980,M,Vietnam,
+SAN-043,Tran Thi Lan,Tran,Thi,Lan,29-11-1986,F,Vietnam,
+SAN-044,Somchai Prasert,Somchai,,Prasert,05-05-1974,M,Thailand,
+SAN-045,Budi Santoso,Budi,,Santoso,16-09-1982,M,Indonesia,
+SAN-046,Maria Luisa Santos,Maria,Luisa,Santos,24-12-1978,F,Philippines,
+SAN-047,Ivan Sergeyevich Petrov,Ivan,Sergeyevich,Petrov,07-03-1971,M,Russia,
+SAN-048,Dmitri Volkov,Dmitri,,Volkov,19-10-1983,M,Russia,
+SAN-049,Olga Ivanova,Olga,,Ivanova,02-06-1989,F,Russia,
+SAN-050,Sergei Kuznetsov,Sergei,,Kuznetsov,13-08-1966,M,Russia,
+SAN-051,Alexei Morozov,Alexei,,Morozov,28-02-1977,M,Belarus,
+SAN-052,Natalia Sokolova,Natalia,,Sokolova,15-04-1990,F,Ukraine,
+SAN-053,Viktor Kovalenko,Viktor,,Kovalenko,09-12-1972,M,Ukraine,
+SAN-054,Andrzej Nowak,Andrzej,,Nowak,23-07-1981,M,Poland,
+SAN-055,Tomas Novak,Tomas,,Novak,31-01-1985,M,Czechia,Similar surname to SAN-054
+SAN-056,Goran Petrovic,Goran,,Petrovic,18-05-1969,M,Serbia,
+SAN-057,Elena Popescu,Elena,,Popescu,06-11-1993,F,Romania,
+SAN-058,Nikos Papadopoulos,Nikos,,Papadopoulos,14-09-1975,M,Greece,
+SAN-059,Hans Peter Muller,Hans,Peter,Muller,01-04-1964,M,Germany,
+SAN-060,Lukas Schneider,Lukas,,Schneider,20-08-1996,M,Austria,
+SAN-061,Jean Pierre Dubois,Jean,Pierre,Dubois,12-02-1973,M,France,
+SAN-062,Camille Laurent,Camille,,Laurent,27-06-1990,F,France,
+SAN-063,Marco Rossi,Marco,,Rossi,04-10-1982,M,Italy,
+SAN-064,Giulia Bianchi,Giulia,,Bianchi,17-12-1994,F,Italy,
+SAN-065,Jose Garcia,Jose,,Garcia,09-07-1980,M,Spain,
+SAN-066,Jose Luis Garcia Lopez,Jose,Luis,Garcia Lopez,22-03-1978,M,Mexico,"Extends SAN-065 name, different DOB"
+SAN-067,Carlos Hernandez,Carlos,,Hernandez,11-05-1974,M,Colombia,
+SAN-068,Ana Maria Rodriguez,Ana,Maria,Rodriguez,30-09-1988,F,Venezuela,
+SAN-069,Diego Fernandez,Diego,,Fernandez,15-01-1991,M,Argentina,
+SAN-070,Luis Martinez,Luis,,Martinez,06-08-1967,M,Peru,
+SAN-071,Juan Carlos Gomez,Juan,Carlos,Gomez,25-11-1983,M,Ecuador,
+SAN-072,Gabriela Silva,Gabriela,,Silva,03-04-1997,F,Brazil,
+SAN-073,Joao Pereira,Joao,,Pereira,19-06-1979,M,Portugal,
+SAN-074,Rafael Costa,Rafael,,Costa,28-10-1986,M,Brazil,
+SAN-075,Kwame Mensah,Kwame,,Mensah,14-03-1984,M,Ghana,
+SAN-076,Chinedu Okafor,Chinedu,,Okafor,07-09-1988,M,Nigeria,
+SAN-077,Ngozi Adeyemi,Ngozi,,Adeyemi,21-12-1992,F,Nigeria,
+SAN-078,Abebe Tesfaye,Abebe,,Tesfaye,02-05-1976,M,Ethiopia,
+SAN-079,Amina Diallo,Amina,,Diallo,16-02-1995,F,Guinea,
+SAN-080,Moussa Traore,Moussa,,Traore,29-07-1971,M,Mali,
+SAN-081,Joseph Kamau,Joseph,,Kamau,10-01-1983,M,Kenya,
+SAN-082,Thabo Nkosi,Thabo,,Nkosi,24-04-1987,M,South Africa,
+SAN-083,Grace Mwangi,Grace,,Mwangi,08-11-1990,F,Kenya,
+SAN-084,Emmanuel Nkurunziza,Emmanuel,,Nkurunziza,13-06-1972,M,Burundi,
+SAN-085,Patrick O'Brien,Patrick,,O'Brien,05-03-1969,M,Ireland,Apostrophe in surname
+SAN-086,Sean Murphy,Sean,,Murphy,18-09-1985,M,Ireland,
+SAN-087,James Edward Thompson,James,Edward,Thompson,26-02-1974,M,United Kingdom,
+SAN-088,Emily Clarke,Emily,,Clarke,11-07-1993,F,United Kingdom,
+SAN-089,Michael Johnson,Michael,,Johnson,30-12-1980,M,United States,
+SAN-090,Robert Williams,Robert,,Williams,04-06-1966,M,United States,Test nickname search: Bob Williams
+SAN-091,William Anderson,William,,Anderson,19-03-1977,M,Canada,Test nickname search: Bill Anderson
+SAN-092,Sarah Mitchell,Sarah,,Mitchell,07-10-1989,F,Australia,
+SAN-093,Lars Andersen,Lars,,Andersen,22-08-1975,M,Denmark,Similar to SAN-091 surname
+SAN-094,Erik Johansson,Erik,,Johansson,15-05-1982,M,Sweden,
+SAN-095,Mikko Virtanen,Mikko,,Virtanen,01-12-1979,M,Finland,
+SAN-096,Bjorn Larsen,Bjorn,,Larsen,27-04-1970,M,Norway,
+SAN-097,Sofia Lindqvist,Sofia,,Lindqvist,09-02-1996,F,Sweden,
+SAN-098,Arash Mohammadi,Arash,,Mohammadi,14-08-1981,M,Iran,Surname resembles 'Mohammed'
+SAN-099,Salim Al Mohammed,Salim,,Al Mohammed,03-01-1974,M,Oman,Surname with particle 'Al'
+SAN-100,Mohamed Ali,Mohamed,,Ali,20-05-1993,M,Somalia,"Reversed order + variant of SAN-001, different DOB"
+,,,,,,,,
+All records are fictional test data. Rows marked in 'Test Note' are deliberate near-duplicates for testing the matcher. DOB is a real Excel date displayed as DD-MM-YYYY.,,,,,,,,
