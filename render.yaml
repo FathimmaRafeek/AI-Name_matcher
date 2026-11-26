@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: ai-name-matcher
+    runtime: python
+    rootDir: name-matcher
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: NAMES_CSV
+        value: data/sanctions_test_100.csv
